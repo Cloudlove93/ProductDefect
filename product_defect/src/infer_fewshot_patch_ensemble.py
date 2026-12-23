@@ -41,8 +41,22 @@ def main() -> None:
 
     cfg = json.loads(args.config.read_text(encoding="utf-8"))
     cfg_dir = args.config.parent
-    dino_cfg = json.loads((cfg_dir / cfg["patch_dino_config"]).read_text())
-    anom_cfg = json.loads((cfg_dir / cfg["patch_anomaly_config"]).read_text())
+    dino_cfg_path = cfg_dir / cfg["patch_dino_config"]
+    anom_cfg_path = cfg_dir / cfg["patch_anomaly_config"]
+    dino_cfg = json.loads(dino_cfg_path.read_text())
+    anom_cfg = json.loads(anom_cfg_path.read_text())
+    dino_cfg["fold_models"] = [
+        str((dino_cfg_path.parent / p).resolve()) if not Path(p).is_absolute() else p
+        for p in dino_cfg["fold_models"]
+    ]
+    if dino_cfg.get("state_dict") and not Path(dino_cfg["state_dict"]).is_absolute():
+        dino_cfg["state_dict"] = str((dino_cfg_path.parent / dino_cfg["state_dict"]).resolve())
+    anom_cfg["memory_banks"] = [
+        str((anom_cfg_path.parent / p).resolve()) if not Path(p).is_absolute() else p
+        for p in anom_cfg["memory_banks"]
+    ]
+    if anom_cfg.get("state_dict") and not Path(anom_cfg["state_dict"]).is_absolute():
+        anom_cfg["state_dict"] = str((anom_cfg_path.parent / anom_cfg["state_dict"]).resolve())
     images = list_images(args.source)
     if not images:
         raise RuntimeError(f"No images found: {args.source}")

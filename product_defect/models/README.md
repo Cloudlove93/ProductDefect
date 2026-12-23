@@ -1,28 +1,20 @@
-# Model weights
+# Selected model weights
 
-This repository contains code, configuration and evaluation reports. Large
-weights are intentionally not committed to the normal Git history.
-
-The verified local weight bundle is under:
+This PR bundles the weights for the selected combined model:
 
 ```text
 product_defect/models/weights/
+  cls512_rot4_frz10_fold0..4.pt     # YOLO11n-cls ensemble, freeze=10
+  cls512_rot4_frz0_fold0..4.pt      # YOLO11n-cls ensemble, freeze=0
+  patch_dino/fold0..4.joblib        # DINOv2 patch logistic classifiers
+  patch_dino/dinov2_vits14_state_dict.pt
 ```
 
-The file-level checksums and sizes are recorded in `MODELS_MANIFEST.csv`.
-For a public PR/release, publish the bundle as a GitHub Release asset or Git
-LFS object, and keep this manifest in the repository.
+Total size is about 116 MB. Checksums are in `MODELS_MANIFEST.csv`.
+These files support `configs/selected_combined.json` and
+`configs/selected_model.json`.
 
-Groups:
-
-- `cls512_rot4_frz10` / `cls512_rot4_frz0`: 10 YOLO11n-cls fold checkpoints used
-  by the fast and combined models.
-- `patch_dino_logreg`: 5 fold logistic-regression classifiers for the DINOv2
-  patch branch.
-- `patch_dino_backbone`: DINOv2 ViT-S/14 state dict; can alternatively be
-  downloaded by `timm` if the release omits pretrained backbones.
-- `patch_convnext_anomaly_memory`: 5 fold normal-patch memory banks.
-- `patch_convnext_anomaly_backbone`: ConvNeXt-Tiny state dict.
-
-Do not paste the 100+ MB pretrained backbones into a normal PR; use a release
-asset or Git LFS after confirming the upstream model licenses.
+The historical few-shot comparison (ConvNeXt patch anomaly) is documented in
+`reports/FEWSHOT_BENCHMARK.md`; its optional memory-bank weights are not bundled
+here to avoid adding another ~170 MB to the PR. The dataset repository has no
+LICENSE file; confirm redistribution permission before publishing weights.

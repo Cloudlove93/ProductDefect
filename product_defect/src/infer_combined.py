@@ -139,6 +139,17 @@ def main() -> None:
     patch_cfg_path = cfg_dir / cfg["patch_config"]
     yolo_cfg = json.loads(yolo_cfg_path.read_text(encoding="utf-8"))
     patch_cfg = json.loads(patch_cfg_path.read_text(encoding="utf-8"))
+    # Resolve weight paths relative to their config files, not the current cwd.
+    yolo_cfg["models"] = [
+        str((yolo_cfg_path.parent / p).resolve()) if not Path(p).is_absolute() else p
+        for p in yolo_cfg["models"]
+    ]
+    patch_cfg["fold_models"] = [
+        str((patch_cfg_path.parent / p).resolve()) if not Path(p).is_absolute() else p
+        for p in patch_cfg["fold_models"]
+    ]
+    if patch_cfg.get("state_dict") and not Path(patch_cfg["state_dict"]).is_absolute():
+        patch_cfg["state_dict"] = str((patch_cfg_path.parent / patch_cfg["state_dict"]).resolve())
 
     images = list_images(args.source)
     if not images:

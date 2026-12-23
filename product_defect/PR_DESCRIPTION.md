@@ -24,9 +24,13 @@
 
 ## Weights
 
-Large weights are not included in this PR. See `models/README.md` and
-`models/MODELS_MANIFEST.csv`; publish the bundle as a GitHub Release asset or
-Git LFS object.
+The selected combined-model weights are bundled under
+`product_defect/models/weights/` (about 116 MB: 10 YOLO checkpoints, 5 DINOv2
+patch classifiers and the DINOv2 ViT-S/14 state dict). Checksums are recorded in
+`product_defect/models/MODELS_MANIFEST.csv`.
+
+The optional few-shot comparison branch is not bundled to avoid adding another
+~170 MB; see `reports/FEWSHOT_BENCHMARK.md` and `models/README.md`.
 
 ## Test commands
 

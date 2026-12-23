@@ -125,7 +125,7 @@ YOLO-only 集成模型在阈值 0.495 时：
 
 模型权重和配置位于：
 
-- 模型：`product_defect/models/weights/`
+- 模型：`product_defect/models/weights/`（已随 PR 打包，约 116MB）
 - YOLO 配置：`product_defect/configs/selected_model.json`
 - Patch 配置：`product_defect/configs/patch_dino_model.json`
 - 组合配置：`product_defect/configs/selected_combined.json`
