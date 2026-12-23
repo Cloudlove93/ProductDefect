@@ -1,0 +1,38 @@
+{
+  "task": "classify",
+  "variant": "ensemble_cls512_rot4",
+  "imgsz": 512,
+  "threshold": 0.495,
+  "ensemble": "mean",
+  "tta": false,
+  "rotations": [
+    0,
+    90,
+    180,
+    270
+  ],
+  "models": [
+    "../models/weights/cls512_rot4_frz10_fold0.pt",
+    "../models/weights/cls512_rot4_frz10_fold1.pt",
+    "../models/weights/cls512_rot4_frz10_fold2.pt",
+    "../models/weights/cls512_rot4_frz10_fold3.pt",
+    "../models/weights/cls512_rot4_frz10_fold4.pt",
+    "../models/weights/cls512_rot4_frz0_fold0.pt",
+    "../models/weights/cls512_rot4_frz0_fold1.pt",
+    "../models/weights/cls512_rot4_frz0_fold2.pt",
+    "../models/weights/cls512_rot4_frz0_fold3.pt",
+    "../models/weights/cls512_rot4_frz0_fold4.pt"
+  ],
+  "calibration": {
+    "method": "group-aware 5-fold OOF best F1, rounded down to 0.495",
+    "oof_best_f1_threshold": 0.495111,
+    "oof_images": 47,
+    "oof_defect": 32,
+    "oof_good": 15,
+    "oof_roc_auc": 0.98125,
+    "oof_f1": 0.96875,
+    "oof_recall": 0.96875,
+    "oof_fpr": 0.066667,
+    "note": "Small-sample estimate; use human review for low-confidence cases."
+  }
+}

@@ -1,0 +1,7 @@
+models/weights
+models/weights/
+data/
+runs/
+checkpoints/
+__pycache__/
+*.pyc

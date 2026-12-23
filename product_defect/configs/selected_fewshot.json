@@ -1,0 +1,25 @@
+{
+  "task": "fewshot_patch_ensemble",
+  "variant": "patch_dino_supervised_plus_patch_convnext_anomaly",
+  "patch_dino_config": "patch_dino_model.json",
+  "patch_anomaly_config": "patch_convnext_anomaly_model.json",
+  "dino_weight": 0.5,
+  "anomaly_weight": 0.5,
+  "rotations": [0, 90, 180, 270],
+  "aggregation": {
+    "dino_patch": "mean over rotations of top-5 window scores",
+    "convnext_anomaly": "min over rotations of top-5 nearest-normal distance"
+  },
+  "threshold": 0.59,
+  "calibration": {
+    "method": "Rotation-invariant seed-42 OOF: supervised patch score averaged over four rotations; anomaly score taken as min over four rotations; final score is their equal-weight mean.",
+    "seed42_rotation_invariant_roc_auc": 0.991667,
+    "seed42_rotation_invariant_f1_at_0.5939": 0.984127,
+    "seed42_rotation_invariant_fp": 0,
+    "seed42_rotation_invariant_fn": 1,
+    "multi_seed_original_orientation_roc_auc": 0.98125,
+    "multi_seed_original_orientation_f1": 0.984127,
+    "note": "The original-orientation anomaly branch alone is orientation-sensitive (AUC 0.696 at 90/270 degrees), so inference takes the min anomaly distance across rotations. The supervised patch branch is rotation-averaged.",
+    "caveat": "47 images only; recalibrate threshold on new batches."
+  }
+}

@@ -1,0 +1,2 @@
+variant,rotation,roc_auc,pr_auc,best_f1,threshold,precision,recall,fpr
+patch_convnext_anomaly,90,0.6958333333333334,0.8616918206852394,0.810126582278481,0.25446152687072754,0.6808510638297872,1.0,1.0
