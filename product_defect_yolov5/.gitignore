@@ -1,0 +1,6 @@
+data/
+runs/
+checkpoints/
+third_party/
+__pycache__/
+*.pyc

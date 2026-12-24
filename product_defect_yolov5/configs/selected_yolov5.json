@@ -1,0 +1,32 @@
+{
+  "task": "classify",
+  "variant": "yolov5s_cls_512_ep40_5fold",
+  "yolov5_root": "../third_party/yolov5",
+  "imgsz": 512,
+  "threshold": 0.5,
+  "rotations": [
+    0,
+    90,
+    180,
+    270
+  ],
+  "weights": [
+    "../models/weights/yolov5s_cls_512_fold0.pt",
+    "../models/weights/yolov5s_cls_512_fold1.pt",
+    "../models/weights/yolov5s_cls_512_fold2.pt",
+    "../models/weights/yolov5s_cls_512_fold3.pt",
+    "../models/weights/yolov5s_cls_512_fold4.pt"
+  ],
+  "calibration": {
+    "method": "group-aware 5-fold OOF, mean of four rotations and five fold models; fixed threshold 0.5",
+    "oof_threshold_best_f1": 0.52342,
+    "oof_roc_auc": 0.991667,
+    "oof_f1": 0.984127,
+    "oof_precision": 1.0,
+    "oof_recall": 0.96875,
+    "oof_fpr": 0.0,
+    "fp": 0,
+    "fn": 1,
+    "note": "The only missed defect at threshold 0.5 is defect_3_2 (landscape, score 0.145)."
+  }
+}

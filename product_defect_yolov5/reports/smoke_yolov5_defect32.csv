@@ -1,0 +1,2 @@
+image,image_id,defect_score,threshold,prediction,confidence,n_models,n_rotations
+data/ProductDefect/images/3.2.jpg,3.2,0.602328,0.500000,defect,0.602328,5,4

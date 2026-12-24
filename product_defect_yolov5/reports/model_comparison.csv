@@ -1,0 +1,5 @@
+variant,roc_auc,f1,fpr,fp,fn,note
+yolov5s_cls_512_5fold,0.991667,0.984127,0.0,0,1,selected YOLOv5 model; threshold 0.5
+yolo11n_cls_10model_rot4,0.98125,0.96875,0.066667,1,1,PR #1 YOLO-only ensemble; threshold 0.495
+dino_patch_top5,0.98125,0.984127,0.0,0,1,PR #1 DINOv2 patch branch
+yolov5s_cls_plus_yolo11n_cls,0.995833,0.984127,0.0,0,1,"equal-weight ensemble, seed42 OOF"

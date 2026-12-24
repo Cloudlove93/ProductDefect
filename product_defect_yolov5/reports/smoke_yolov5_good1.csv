@@ -1,0 +1,2 @@
+image,image_id,defect_score,threshold,prediction,confidence,n_models,n_rotations
+data/ProductDefect/good/1.jpg,1,0.130348,0.500000,good,0.869652,5,4

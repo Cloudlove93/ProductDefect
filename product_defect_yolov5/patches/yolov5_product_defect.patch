@@ -1,0 +1,89 @@
+diff --git a/requirements.txt b/requirements.txt
+index 5ae3c23..26d332b 100644
+--- a/requirements.txt
++++ b/requirements.txt
+@@ -4,7 +4,7 @@
+ # Base ------------------------------------------------------------------------
+ matplotlib>=3.3
+ numpy>=1.23.5
+-opencv-python>=4.6.0
++opencv-python-headless>=4.6.0
+ pillow>=10.3.0
+ psutil  # system resources
+ requests>=2.32.2
+diff --git a/utils/augmentations.py b/utils/augmentations.py
+index 0883226..c1f7d9f 100644
+--- a/utils/augmentations.py
++++ b/utils/augmentations.py
+@@ -9,6 +9,7 @@ import cv2
+ import numpy as np
+ import torch
+ import torchvision.transforms as T
++from PIL import Image, ImageOps
+ from ultralytics.data.augment import RandomPerspective
+ from ultralytics.utils.metrics import bbox_ioa
+ 
+@@ -286,11 +287,46 @@ def classify_albumentations(
+         LOGGER.info(f"{prefix}{e}", exc_info=LOGGER.isEnabledFor(logging.DEBUG))
+ 
+ 
+-def classify_transforms(size=224):
++class LetterboxClassify:
++    """Resize a BGR image to square with letterbox padding, optionally augment.
++
++    YOLOv5's default classification transform center-crops the image, which can
++    remove small defects near image borders. This variant preserves the full
++    field of view and is used by the ProductDefect benchmark.
++    """
++
++    def __init__(self, size=224, augment=False):
++        self.size = size
++        self.augment = augment
++        self.color = T.ColorJitter(0.3, 0.3, 0.3, 0.02)
++        self.affine = T.RandomAffine(degrees=10, translate=(0.05, 0.05), scale=(0.9, 1.1), fill=0)
++
++    def __call__(self, im):
++        im = cv2.cvtColor(im, cv2.COLOR_BGR2RGB)
++        h, w = im.shape[:2]
++        side = max(h, w)
++        top = (side - h) // 2
++        bottom = side - h - top
++        left = (side - w) // 2
++        right = side - w - left
++        im = cv2.copyMakeBorder(im, top, bottom, left, right, cv2.BORDER_CONSTANT, value=(0, 0, 0))
++        im = cv2.resize(im, (self.size, self.size), interpolation=cv2.INTER_LINEAR)
++        pil = Image.fromarray(im)
++        if self.augment:
++            if random.random() < 0.5:
++                pil = ImageOps.mirror(pil)
++            pil = self.color(pil)
++            pil = self.affine(pil)
++        arr = np.asarray(pil, dtype=np.float32) / 255.0
++        arr = (arr - np.asarray(IMAGENET_MEAN, dtype=np.float32)) / np.asarray(IMAGENET_STD, dtype=np.float32)
++        return torch.from_numpy(arr).permute(2, 0, 1)
++
++
++def classify_transforms(size=224, augment=False):
+     """Applies a series of transformations including center crop, ToTensor, and normalization for classification."""
+     assert isinstance(size, int), f"ERROR: classify_transforms size {size} must be integer, not (list, tuple)"
+     # T.Compose([T.ToTensor(), T.Resize(size), T.CenterCrop(size), T.Normalize(IMAGENET_MEAN, IMAGENET_STD)])
+-    return T.Compose([CenterCrop(size), ToTensor(), T.Normalize(IMAGENET_MEAN, IMAGENET_STD)])
++    return LetterboxClassify(size, augment=augment)
+ 
+ 
+ class CenterCrop:
+diff --git a/utils/dataloaders.py b/utils/dataloaders.py
+index ba74cc0..dd6440b 100644
+--- a/utils/dataloaders.py
++++ b/utils/dataloaders.py
+@@ -967,8 +967,8 @@ class ClassificationDataset(torchvision.datasets.ImageFolder):
+         classification.
+         """
+         super().__init__(root=root)
+-        self.torch_transforms = classify_transforms(imgsz)
+-        self.album_transforms = classify_albumentations(augment, imgsz) if augment else None
++        self.torch_transforms = classify_transforms(imgsz, augment=augment)
++        self.album_transforms = None
+         self.cache_ram = cache is True or cache == "ram"
+         self.cache_disk = cache == "disk"
+         self.samples = [[*list(x), Path(x[0]).with_suffix(".npy"), None] for x in self.samples]  # file, index, npy, im
