@@ -1,0 +1,38 @@
+{
+  "backbone": "vit_small_patch14_dinov2.lvd142m",
+  "imgsz": 224,
+  "dynamic_img_size": true,
+  "mean": [
+    0.485,
+    0.456,
+    0.406
+  ],
+  "std": [
+    0.229,
+    0.224,
+    0.225
+  ],
+  "window_sizes": [
+    80,
+    128,
+    192,
+    288
+  ],
+  "scales": [
+    1.5,
+    2.0,
+    3.0
+  ],
+  "aggregation": "top5",
+  "fold_models": [
+    "../models/weights/patch_dino/fold0.joblib",
+    "../models/weights/patch_dino/fold1.joblib",
+    "../models/weights/patch_dino/fold2.joblib",
+    "../models/weights/patch_dino/fold3.joblib",
+    "../models/weights/patch_dino/fold4.joblib"
+  ],
+  "state_dict": "../models/weights/patch_dino/dinov2_vits14_state_dict.pt",
+  "threshold_patch_only": 0.9,
+  "seed": 42,
+  "note": "Patch model trained on defect-centered and background patches from group-aware folds; inference uses sliding windows and top-5 mean."
+}

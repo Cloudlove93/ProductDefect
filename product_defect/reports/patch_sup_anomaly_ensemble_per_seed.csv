@@ -1,0 +1,4 @@
+variant,seed,roc_auc,pr_auc,best_f1,threshold,precision,recall,fpr
+patch_dino_supervised_top5_plus_patch_convnext_anomaly_top5,42,0.98125,0.993140243902439,0.9841269841269841,0.6410645395517349,1.0,0.96875,0.0
+patch_dino_supervised_top5_plus_patch_convnext_anomaly_top5,43,0.9770833333333333,0.9920058139534884,0.9841269841269841,0.6280942559242249,1.0,0.96875,0.0
+patch_dino_supervised_top5_plus_patch_convnext_anomaly_top5,44,0.9854166666666666,0.9943910256410257,0.9841269841269841,0.6395356506109238,1.0,0.96875,0.0

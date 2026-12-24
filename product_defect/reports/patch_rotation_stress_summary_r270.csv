@@ -1,0 +1,2 @@
+variant,rotation,roc_auc,pr_auc,best_f1,threshold,precision,recall,fpr
+patch_dinov2,270,0.99375,0.9973214285714286,0.9841269841269841,0.947466254234314,1.0,0.96875,0.0

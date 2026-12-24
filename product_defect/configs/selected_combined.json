@@ -1,0 +1,50 @@
+{
+  "task": "combined",
+  "variant": "ensemble_yolo11n_cls_10fold_plus_patch_dinov2_5fold",
+  "yolo_config": "selected_model.json",
+  "patch_config": "patch_dino_model.json",
+  "yolo_weight": 0.5,
+  "patch_weight": 0.5,
+  "threshold": 0.67,
+  "calibration": {
+    "method": "Two-split (seed 42/43) group-aware OOF operating point; balanced recall/FPR compromise.",
+    "seed42_threshold_sweep": {
+      "0.63": {
+        "fp": 0,
+        "fn": 0
+      },
+      "0.65": {
+        "fp": 0,
+        "fn": 0
+      },
+      "0.67": {
+        "fp": 0,
+        "fn": 2
+      },
+      "0.70": {
+        "fp": 0,
+        "fn": 2
+      }
+    },
+    "seed43_threshold_sweep": {
+      "0.63": {
+        "fp": 5,
+        "fn": 1
+      },
+      "0.65": {
+        "fp": 4,
+        "fn": 1
+      },
+      "0.67": {
+        "fp": 3,
+        "fn": 1
+      },
+      "0.70": {
+        "fp": 2,
+        "fn": 2
+      }
+    },
+    "note": "Seed-42 OOF is perfect at 0.63-0.65, but seed-43 false alarms rise; 0.67 gives approximately 95.3% average recall and 10% average FPR across the two splits.",
+    "caveat": "Only 47 images; recalibrate threshold on new batches. YOLO branch validated on seed 42/43, patch branch on seeds 42/43/44."
+  }
+}

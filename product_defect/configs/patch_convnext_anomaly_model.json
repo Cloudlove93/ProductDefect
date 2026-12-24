@@ -1,0 +1,31 @@
+{
+  "backbone": "convnext_tiny.fb_in1k",
+  "imgsz": 224,
+  "mean": [
+    0.485,
+    0.456,
+    0.406
+  ],
+  "std": [
+    0.229,
+    0.224,
+    0.225
+  ],
+  "window_sizes": [
+    80,
+    128,
+    192,
+    288
+  ],
+  "aggregation": "top5",
+  "memory_banks": [
+    "../models/weights/patch_convnext_anomaly/fold0_memory.npy",
+    "../models/weights/patch_convnext_anomaly/fold1_memory.npy",
+    "../models/weights/patch_convnext_anomaly/fold2_memory.npy",
+    "../models/weights/patch_convnext_anomaly/fold3_memory.npy",
+    "../models/weights/patch_convnext_anomaly/fold4_memory.npy"
+  ],
+  "state_dict": "../models/weights/patch_convnext_anomaly/convnext_tiny_state_dict.pt",
+  "seed": 42,
+  "note": "PatchCore-lite memory bank built only from normal training-image sliding-window features."
+}
